@@ -16,7 +16,7 @@ public class Product
 
     public virtual string GetDisplayInfo()
     {
-        return $"Товар: {Name}\nКатегория: {Category}\nЦена: {Price:C}";
+        return $"РўРѕРІР°СЂ: {Name}\nРљР°С‚РµРіРѕСЂРёСЏ: {Category}\nР¦РµРЅР°: {Price:C}";
     }
 
     public virtual void DisplayInfo()
@@ -42,7 +42,7 @@ public class DiscountedProduct : Product
     {
         if (discountPercentage < 0 || discountPercentage > 100)
         {
-            throw new ArgumentException("Скидка должна быть от 0 до 100 процентов");
+            throw new ArgumentException("РЎРєРёРґРєР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РѕС‚ 0 РґРѕ 100 РїСЂРѕС†РµРЅС‚РѕРІ");
         }
 
         DiscountPercentage = discountPercentage;
@@ -51,9 +51,9 @@ public class DiscountedProduct : Product
     public override string GetDisplayInfo()
     {
         return base.GetDisplayInfo() +
-               $"\nСкидка: {DiscountPercentage}%" +
-               $"\nЦена со скидкой: {DiscountedPrice:C}" +
-               $"\nВы экономите: {Price - DiscountedPrice:C}";
+               $"\nРЎРєРёРґРєР°: {DiscountPercentage}%" +
+               $"\nР¦РµРЅР° СЃРѕ СЃРєРёРґРєРѕР№: {DiscountedPrice:C}" +
+               $"\nР’С‹ СЌРєРѕРЅРѕРјРёС‚Рµ: {Price - DiscountedPrice:C}";
     }
 
     public override void DisplayInfo()
@@ -65,7 +65,7 @@ public class DiscountedProduct : Product
     {
         if (newDiscountPercentage < 0 || newDiscountPercentage > 100)
         {
-            throw new ArgumentException("Скидка должна быть от 0 до 100 процентов");
+            throw new ArgumentException("РЎРєРёРґРєР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РѕС‚ 0 РґРѕ 100 РїСЂРѕС†РµРЅС‚РѕРІ");
         }
 
         DiscountPercentage = newDiscountPercentage;
@@ -73,6 +73,6 @@ public class DiscountedProduct : Product
 
     public string GetDiscountUpdateMessage()
     {
-        return $"Скидка на товар '{Name}' обновлена до {DiscountPercentage}%";
+        return $"РЎРєРёРґРєР° РЅР° С‚РѕРІР°СЂ '{Name}' РѕР±РЅРѕРІР»РµРЅР° РґРѕ {DiscountPercentage}%";
     }
 }
